@@ -2,18 +2,34 @@
 
 Autonomous Multi-tasking & Remote Control for Google NotebookLM via Model Context Protocol (MCP).
 
-## Features
-- **Project Dashboard**: List existing notebooks.
-- **Notebook Management**: Create new notebooks or open existing ones by title.
-- **AI Chat**: Send queries into a notebook and retrieve the streaming response.
-- **Parallel Execution**: Support for multi-tab operations via browser page pooling.
-- **Persistent Session**: Uses a persistent Chrome user data directory so you only need to log in once.
+## 🚀 Key Features
 
-## Installation
+- **Parallel Execution**: Leverage browser tab pooling to perform multiple research tasks or queries concurrently.
+- **Smart Sourcing**: 
+    - **Add Web Sources**: Use 'Fast' or 'Deep' research modes to automatically discover and ingest web-based sources.
+    - **Sidebar Search**: Quickly add context from the sidebar without interrupting the main workflow.
+- **AI Synthesis**: 
+    - **Custom AI Queries**: Send complex prompts to the NotebookLM AI and receive contextual responses.
+    - **Artifact Generation**: Automate and customize the creation of Audio Overviews, Quizzes, Flashcards, and Briefing Docs with specific language and formatting rules.
+- **Workflow Automation**: Designed to integrate with other MCPs (like Obsidian) to build end-to-end research-to-knowledge pipelines.
+- **Persistent Sessions**: Uses a persistent Chrome profile so you only need to log in once.
+
+## 🛠️ Tool Overview
+
+1. `open_notebook_lm`: Launch the browser and navigate to the dashboard.
+2. `list_notebooks`: List all existing notebooks in your account.
+3. `open_notebook`: Search and open a specific notebook by its title.
+4. `create_notebook`: Create a new blank notebook for a new project.
+5. `add_web_sources`: Perform deep or fast research to add new URL-based sources.
+6. `customize_studio_artifact`: Fine-tune studio outputs (Audio, Video, etc.) with custom instructions and language settings.
+7. `search_sidebar_sources`: Add supplementary info via sidebar quick-discovery.
+8. `query_notebook`: The core chat interface to interact with your sources.
+
+## 📦 Installation
 
 ### 1. Prerequisites
 - Node.js (v18+)
-- Google Chrome installed.
+- Google Chrome.
 
 ### 2. Build the Server
 ```bash
@@ -29,41 +45,21 @@ Add the following configuration to your MCP settings:
   "mcpServers": {
     "notebook-lm": {
       "command": "node",
-      "args": ["/path/to/notebook-lm-mcp/dist/index.js"],
-      "env": {}
+      "args": ["/path/to/notebook-lm-mcp/dist/index.js"]
     }
   }
 }
 ```
 
-## Usage
-
-### Automated Tools
-1. `open_notebook_lm`: Launch the visible Chrome window and go to the dashboard.
-2. `list_notebooks`: See all your notebooks.
-3. `open_notebook`: Search and open a notebook by title.
-4. `query_notebook`: Talk to your sources/AI inside the notebook.
-
-### Important: First Run
-The first time you run the server, a Chrome window will open. **You must manually log in to your Google Account.** Because we use a persistent profile (`~/.notebooklm-mcp-data`), you will remain logged in for future sessions.
-
 ## 🌟 Skill Integration & Workflows
+This MCP server is optimized for **Agentic workflows**. By including the `.agents/skills/notebooklm/` folder, you empower your agent to handle research autonomously.
 
-This MCP server is designed to work seamlessly with other agents and skills.
+### Example: Multi-Agent Market Research
+1. Ask the agent to "Compare the 2026 strategies of Tesla, Rivian, and Lucid."
+2. The agent will open 3 parallel tabs, create/open relevant notebooks, and gather data simultaneously.
+3. Once research is done, the agent can summarize it and use the **Obsidian MCP** to commit the results to your local vault.
 
-### 🧩 Using as a Skill
-If you are using an agentic environment like Antigravity, you can wrap this in a **Skill** by including the `SKILL.md` file found in the `.agents/skills/notebooklm/` directory. This provides the agent with semantic instructions on how to handle deep research tasks.
+---
 
-### 🔗 Integration with Obsidian
-A powerful workflow is to combine NotebookLM with the **Obsidian MCP**.
-
-**Example Workflow:**
-1. **Parallel Research**: Ask the agent to perform market research on 3 different competitors simultaneously using NotebookLM.
-2. **Comparison**: The agent uses the parallel execution capability to gather data from 3 separate notebooks at once.
-3. **Knowledge Base Update**: Once the research is synthesized, the agent uses the Obsidian MCP `create_note` tool to save the competitive analysis into your local vault.
-
-## Automation & Multi-tasking
-This server allows an AI agent to:
-- Simultaneously monitor multiple threads across different notebooks.
-- Automate source analysis by creating specialized notebooks for different datasets.
-- Remotely control your research process while you are focused on other tasks.
+## 🌍 Multilingual Support
+- [한글 매뉴얼 (README.ko.md)](README.ko.md)
