@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+dist/
+
+# Persistent Data
+.chrome-data/
+chrome_data/
+.npm-cache/
+tmp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# NotebookLM Data
+.notebooklm-mcp-data/
